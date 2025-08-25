@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Responsive 6-item Grid</title>
+  <style>
+    :root{
+      --gap: 18px;
+      --card-bg: #ffffff;
+      --card-border: #e6e9ee;
+      --accent: #2b6cb0;
+      --radius: 12px;
+    }
+
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,#f6f8fb,#eef4ff);
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:40px 20px;
+      box-sizing:border-box;
+      color:#0f172a;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:1100px;
+    }
+
+    h1{margin:0 0 14px 0;font-size:20px}
+    p.lead{margin:0 0 22px 0;color:#475569}
+
+    /* Grid: laptop / landscape = show 6 elements in a grid (3 columns x 2 rows)
+       Tablet / portrait = stack vertically (1 column) */
+    .grid{
+      display:grid;
+      gap:var(--gap);
+      /* Default for laptop / landscape */
+      grid-template-columns: repeat(3, 1fr);
+      align-items:stretch;
+    }
+
+    .card{
+      background:var(--card-bg);
+      border:1px solid var(--card-border);
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow:0 6px 18px rgba(15,23,42,0.04);
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      min-height:120px;
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .card:hover{transform:translateY(-6px); box-shadow:0 12px 30px rgba(15,23,42,0.08)}
+
+    .thumb{
+      height:56px;
+      width:56px;
+      border-radius:10px;
+      background:linear-gradient(135deg,var(--accent),#60a5fa);
+      color:white;
+      display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;
+    }
+
+    .title{font-weight:600}
+    .desc{font-size:13px;color:#64748b}
+
+    /* Tablet / portrait: single column (vertical) */
+    @media (max-width:900px){
+      .grid{grid-template-columns: 1fr;}
+      body{padding:24px}
+      .wrap{max-width:720px}
+    }
+
+    /* small phones: tighten spacing */
+    @media (max-width:420px){
+      :root{--gap:12px}
+      .card{padding:14px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Responsive 6-item Grid</h1>
+    <p class="lead">On laptop / landscape you'll see 6 items laid out in a grid (3 columns × 2 rows). On tablet or portrait it becomes a vertical list (1 column).</p>
+
+    <div class="grid" role="list">
+      <article class="card" role="listitem">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="thumb">1</div>
+          <div>
+            <div class="title">Item One</div>
+            <div class="desc">Short description for item one.</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" role="listitem">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="thumb">2</div>
+          <div>
+            <div class="title">Item Two</div>
+            <div class="desc">Short description for item two.</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" role="listitem">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="thumb">3</div>
+          <div>
+            <div class="title">Item Three</div>
+            <div class="desc">Short description for item three.</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" role="listitem">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="thumb">4</div>
+          <div>
+            <div class="title">Item Four</div>
+            <div class="desc">Short description for item four.</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" role="listitem">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="thumb">5</div>
+          <div>
+            <div class="title">Item Five</div>
+            <div class="desc">Short description for item five.</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" role="listitem">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="thumb">6</div>
+          <div>
+            <div class="title">Item Six</div>
+            <div class="desc">Short description for item six.</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</body>
+</html>
